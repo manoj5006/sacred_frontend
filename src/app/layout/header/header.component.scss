@@ -1,0 +1,101 @@
+.mynavbar{
+    &.navbar{
+        background: rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(12px);
+        .navbar-nav{
+            li.nav-item{
+                a.nav-link{
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: var(--text-white);
+                    &:hover, &.active{
+                        color: var(--primary);
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width: 525px) {
+    .navbar-brand{
+        width: 250px;
+        img{
+            width: 60%;
+        }
+    }
+}
+
+.customtoggler{
+    background-color: transparent;
+    box-shadow: none;
+    width: 30px;
+    height: 25px;
+    position: relative;
+    // margin: 0px auto;
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+    -webkit-transition: .3s ease-in-out;
+    -moz-transition: .3s ease-in-out;
+    -o-transition: .3s ease-in-out;
+    transition: .35s ease-in-out;
+    cursor: pointer;
+    span.toggleIcon{
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background: #fff;
+        border-radius: 10px;
+        opacity: 1;
+        left: 0;
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+        -webkit-transition: .25s ease-in-out;
+        -moz-transition: .25s ease-in-out;
+        -o-transition: .25s ease-in-out;
+        transition: .25s ease-in-out;
+    }
+}
+
+.customtoggler {
+    span:nth-child(1) {
+        top: 0px;
+    }
+    span:nth-child(2), span:nth-child(3) {
+        top: 9px;
+    }
+      span:nth-child(4) {
+        top: 18px;
+      }
+      &.open {
+        span:nth-child(1) {
+            top: 9px;
+            width: 0%;
+            left: 50%;
+            opacity: 0;
+          }
+          span:nth-child(2) {
+            -webkit-transform: rotate(45deg);
+            -moz-transform: rotate(45deg);
+            -o-transform: rotate(45deg);
+            transform: rotate(45deg);
+          }
+          span:nth-child(3) {
+            -webkit-transform: rotate(-45deg);
+            -moz-transform: rotate(-45deg);
+            -o-transform: rotate(-45deg);
+            transform: rotate(-45deg);
+          }
+          span:nth-child(4) {
+            top: 9px;
+            width: 0%;
+            left: 50%;
+            opacity: 0;
+          }
+      }
+}
+  

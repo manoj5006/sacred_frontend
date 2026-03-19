@@ -1,0 +1,57 @@
+
+<div class="mainContent">
+    <div class="pageContent py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">  
+                    <div class="mycard">
+                        <section class="secPad" id="faq">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-7 text-center">
+                                        <h2 class="secTit">FAQ</h2>
+                                        <h4 class="secSubHead mb-3">Frequently Asked <br class="d-none d-lg-block" />
+                                             Questions</h4>    
+                                    </div>
+                                </div>
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-6">
+                                        <accordion [isAnimated]="true" class="myaccordion">
+                                            <ng-container *ngFor="let group of groups; let i = index;">
+                                            <accordion-group #myGroup *ngIf="i  < faqCols">                            
+                                                <button class="btnAccorTit" accordion-heading type="button">
+                                                    <span class="accorTit">{{group?.title}}</span>
+                                                    <span class="btnAccorIcon" [ngClass]="{'open': !myGroup?.isOpen}">
+                                                        <i class="fas" [ngClass]="{'bi bi-dash-lg': myGroup?.isOpen, 'bi bi-plus-lg': !myGroup?.isOpen}"></i>
+                                                    </span>
+                                                </button>
+                                              <div>{{ group?.content }}</div>
+                                            </accordion-group>
+                                        </ng-container>
+                                          </accordion>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <accordion [isAnimated]="true" class="myaccordion">
+                                            <ng-container *ngFor="let group of groups; let i = index;">
+                                                <accordion-group #myGroup *ngIf="i + 1  > faqCols">                            
+                                                    <button class="btnAccorTit" accordion-heading type="button">
+                                                        <span class="accorTit">{{group?.title}}</span>
+                                                        <span class="btnAccorIcon" [ngClass]="{'open': !myGroup?.isOpen}">
+                                                            <i class="fas" [ngClass]="{'bi bi-dash-lg': myGroup?.isOpen, 'bi bi-plus-lg': !myGroup?.isOpen}"></i>
+                                                        </span>
+                                                    </button>
+                                                    <div>{{ group?.content }}</div>
+                                                </accordion-group>
+                                            </ng-container>
+                                          </accordion>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+<app-footer></app-footer>

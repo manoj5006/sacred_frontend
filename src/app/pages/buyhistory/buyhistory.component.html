@@ -1,0 +1,51 @@
+<div class="bgFix">
+    <div class="bgImg">
+        <img src="assets/images/bgImg.png" alt="bgImg" class="img-fluid" />
+    </div>
+    <div class="bgVideo">
+        <img src="assets/images/bgVideo.gif" alt="bgVideo" class="img-fluid" />
+    </div>   
+    <div class="bgfrontImg">
+        <img src="assets/images/bgyellowImg.png" alt="bgyellowImg" class="img-fluid" />
+    </div>
+</div>
+<div class="mainContent">
+    <div class="pageContent py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="mycard">
+                        <div class="cardbody">
+                            <h4 class="cardName">Buy History</h4>
+                            <div class="table-responsive">
+                                <table class="table mytable table-borderless table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Date & Time</th>
+                                            <th>Buy With</th>
+                                            <th>Token Amount</th>
+                                            <th>Transaction Hash</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of buyHistory; let i = index;">
+                                            <td>{{i+1}}</td>
+                                            <td>{{item.createdAt | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                                            <td *ngIf="item.transaction?.events?.BuyWithBNB">BNB</td>
+                                            <td *ngIf="item.transaction?.events?.BuyWithUSDT">USDT</td>
+                                            <td *ngIf="!item.transaction?.events">-</td>
+                                            <td>{{item.buyAmount}}{{item.tokenSymbol}}</td>
+                                            <td>{{item.transaction.transactionHash.slice(0, 6)}}...{{item.transaction.transactionHash.slice(-4)}}
+                                                <a href="https://testnet.bscscan.com//tx/{{item.transaction.transactionHash}}" target="_blank"><i class="bi bi-link-45deg"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

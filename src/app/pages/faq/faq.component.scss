@@ -1,0 +1,98 @@
+::ng-deep{
+    .myaccordion{
+        .panel{
+        .card {
+            border-radius: 16px;
+            background: #292929;
+            box-shadow: 0px 5px 16px rgba(8,15,52,0.06);
+            padding: 40px 30px;
+            margin-bottom: 25px;
+            .card-header{
+                padding: 0;         
+                background: transparent;  
+                    button.btnAccorTit{
+                        background: transparent;  
+                        border: 0;
+                        padding: 0;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        width: 100%;
+                        .accorTit{
+                            font-family: 'Plus Jakarta Sans';
+                            font-size: 18px;
+                            font-weight: 500;
+                            line-height: 28px;
+                            color: #ffffff;
+                        }
+                        .btnAccorIcon{
+                            border-radius: 8px;
+                            background: #49494A;
+                            width: 40px;
+                            height: 40px;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #6F6C90;
+                            font-size: 18px;
+                        }
+                    }           
+            }
+            .card-body{
+                padding: 12px 0 0 0;
+                font-family: 'Plus Jakarta Sans';
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 28px;
+                color: #d7d7d7;
+                width: 90%;
+            }
+        }
+        &.panel-open{
+            .card {           
+                .card-header{               
+                        button.btnAccorTit{                                               
+                            .btnAccorIcon{                            
+                                background: var(--primary);                            
+                                color: var(--text-white);
+                            }
+                        }           
+                }            
+            }
+        }
+    }
+    }
+    }
+    
+    ::ng-deep{
+        .hmeTabs{
+           .nav.nav-pills{
+            justify-content: center;
+            gap: 30px;
+            @media (max-width: 767px) {
+                gap: 15px;
+            }
+            li.nav-item{
+                a.nav-link{
+                    font-family: Cardo;
+                    font-weight: 400;
+                    font-size: clamp(16px, 1.67vw, 20px);
+                    line-height: normal;
+                    letter-spacing: 0%;
+                    text-align: center;
+                    padding: 12px 14px;
+                    border-radius: 50px;
+                    background: #292929;
+                    color:  #CBC5B9;
+                    @media (max-width: 767px) {
+                     padding: 10px 14px;
+                    }
+                    &.active, &:hover{
+                        background: var(--primary);
+                        color: #062047;
+                    }
+                }
+            }
+           }
+        }
+    }

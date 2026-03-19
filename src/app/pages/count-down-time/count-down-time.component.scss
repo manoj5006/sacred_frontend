@@ -1,0 +1,95 @@
+::ng-deep {
+    body.hmepage {
+      position: relative;
+      background-color: #070d11;
+    }
+}
+.secPad{
+    padding: 50px 0;
+    min-height: 100vh;
+}
+.secTit{
+    font-family: 'Bonheur Royale';
+    font-size: clamp(20px, 3.33vw, 40px);
+    font-weight: 400;
+    line-height: normal;
+    color: #efe19c;
+}
+.secSubHead{
+    font-family: 'Cardo';
+    font-size: clamp(20px, 3.33vw, 40px);
+    font-weight: 400;
+    line-height: normal;
+    color: #ffffff;
+}
+.secpara{
+    font-family: 'Plus Jakarta Sans';
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 26px;
+    color: #cbc5b9;
+}
+.timerTxt{
+    font-family: 'Cardo';
+    font-size: clamp(30px, 5.83vw, 70px);;
+    font-weight: 400;
+    line-height: normal;
+    background: linear-gradient(180deg, #FFE356 0%, #FFE8A9 51.5%, #FA0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.mt-n200{
+    margin-top: -200px;
+    position: relative;
+    z-index: -1;
+    @media (max-width: 767px) {
+        margin-top: 0px;
+    }
+}
+
+.aTokenMain{
+    position: absolute;
+    display: inline-block;
+    z-index: 1;
+    left: 0;
+    right: 0;       
+    @media (max-width: 767px) {
+        margin-top: 30px;
+        margin-left: 0;      
+        text-align: center;
+    }
+    &::before{
+        content: '';
+        //background: linear-gradient(180deg, #9EF8CE 0%, #EFE19C 100%);
+        // background-color: #826120;
+        background-image: url('../../../../public/assets/images/home/coinCenterBg.svg');
+        filter: blur(125px);
+        width: 420px;
+        height: 458px;
+        max-width: 100%;
+        // mix-blend-mode: Plus-lighter;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        border-radius: 50%;
+    }  
+}
+
+.rotate360{
+    animation: rotate360 10s linear 0.5s infinite forwards;
+    @media (max-width: 525px) {
+        width: 80%;
+    }
+}
+
+@keyframes rotate360 {
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}

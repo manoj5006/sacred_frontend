@@ -1,0 +1,65 @@
+$font-size-min: 10;
+$font-size-max: 100;
+$font-weight-min: 100;
+$font-weight-max: 900;
+
+$flexgap-min: 2;
+$flexgap-max: 100;
+
+// Generate font size styles
+@for $size from $font-size-min through $font-size-max {
+  .fs-#{$size} {
+    font-size: #{$size}px;
+  }
+}
+
+// Generate font weight styles
+// @for $weight from $font-weight-min through $font-weight-max {
+//   .fw-#{$weight} {
+//     font-weight: $weight;
+//   }
+// }
+@for $i from 1 through 9 {
+    .fw-#{$i * 100} {
+      font-weight: $i * 100;
+    }
+  }
+
+@for $gap from $flexgap-min through $flexgap-max {
+    .g-#{$gap} {
+      gap: #{$gap}px;
+    }
+}
+
+$sizes: 200;
+
+@mixin margin-classes {
+  @for $i from 1 through $sizes {
+     $margin: $i * 1px;
+    /* margin #{$margin} */
+    .m#{$i}  {margin: $margin !important;}
+    .ml#{$i} {margin-left: $margin !important;}
+    .mr#{$i} {margin-right: $margin !important;}
+    .mt#{$i} {margin-top: $margin !important;}
+    .mb#{$i} {margin-bottom: $margin !important;}
+    .mx#{$i} {margin-left: $margin !important; margin-right: $margin !important;}
+    .my#{$i} {margin-top: $margin !important; margin-bottom: $margin !important;}
+  }
+}
+@include margin-classes;
+
+
+@mixin padding-classes {
+  @for $i from 1 through $sizes {
+    $padding: $i * 1px;
+    /* padding #{$padding} */
+    .p#{$i} {padding: $padding !important;}
+    .pl#{$i} {padding-left: $padding !important;}
+    .pr#{$i} {padding-right: $padding !important;}
+    .pt#{$i} {padding-top: $padding !important;}
+    .pb#{$i} {padding-bottom: $padding !important;}
+    .px#{$i} {padding-left: $padding !important; padding-right: $padding !important;}
+    .py#{$i} {padding-top: $padding !important; padding-bottom: $padding !important;}
+  }
+}
+@include padding-classes;

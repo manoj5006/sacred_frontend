@@ -1,0 +1,39 @@
+<div class="godpageMain" [style.backgroundImage]="'url(' + godDetails.mainbg + ')'">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="leftContent">
+                    <div class="coinImg text-end text-lg-start">
+                        <img src="{{godDetails.gifimg}}" class="godImg img-fluid"/>
+                    </div>
+                    <div>
+                        <div class="mb-4">
+                            <div class="godName">{{godDetails.name}}</div>
+                            <div class="godDesc">{{godDetails.desc}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg col-md-6 col-12">
+                                <div class="godBx">
+                                    <div class="gLabel">Token Symbol</div>
+                                    <div class="gValue">{{godDetails.symbol}}</div>
+                                </div>
+                            </div>
+                            <div class="col-lg col-md-6 col-12">
+                                <div class="godBx">
+                                <div class="gLabel">Coin Name </div>
+                                <div class="gValue">{{godDetails.cName}}</div>
+                                </div>
+                            </div>
+                            <div class="col-lg col-md-6 col-12">
+                                <div class="godBx">
+                                <div class="gLabel">Total Supply</div>
+                                <div class="gValue">{{godDetails.totSupply}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

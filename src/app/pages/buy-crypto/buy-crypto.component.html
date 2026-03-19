@@ -1,0 +1,197 @@
+
+
+<div class="bgFix">
+    <div class="bgImg">
+        <img src="assets/images/bgImg.png" alt="bgImg" class="img-fluid" />
+    </div>
+    <div class="bgVideo">
+        <img src="assets/images/bgVideo.gif" alt="bgVideo" class="img-fluid" />
+    </div>
+    <div class="bgfrontImg">
+        <img src="assets/images/bgyellowImg.png" alt="bgyellowImg" class="img-fluid" />
+    </div>
+</div>
+<div class="mainContent">
+    <div class="pageContent py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="mycard">
+                        <div class="cardbody d-flex justify-content-between">
+                      <div>
+                        <h4 class="cardName">Buy Crypto</h4>
+                        <div class="cardSubName">BEP 20</div>
+                      </div>
+                      <div class="btn btnEmpty" [routerLink]="['/buyhistory']">
+                        <i class="bi bi-arrow-counterclockwise"></i> History
+                      </div>
+                        </div>
+                        <div class="row mb22">
+                            <div class="col-md-6">
+                                <div class="tokenSelectCard mb11">
+                                    <div class="d-flex flex-column g-24">
+                                        <div>
+                                            <div class="text-gray fs-16 fw-500 mb-1">Balance</div>
+                                            <div class="text-gray fs-16 fw-500"> {{FromBalance}} {{selectedFromToken}}
+                                                <span class="text-primary">MAX</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <button class="btn btnEmpty btnSelectToken" (click)="selectToken.show()">
+                                                <div class="d-inline-flex align-items-center g-15">
+                                                    <span>{{selectedFromToken}}</span>
+                                                    <img src="assets/images/bnbCircleIcon.png" alt="bnbIcon" *ngIf="selectedFromToken=='BNB'" />
+                                                    <img src="assets/images/usdtCircleIcon.png" alt="bnbIcon" *ngIf="selectedFromToken=='USDT'" />
+                                                </div>
+                                                <span>
+                                                    <img src="assets/images/arrow-down.svg" alt="arrow-down" />
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb11">
+                                    <div class="col-12">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="d-flex align-items-center g-8">
+                                                <button class="btn swapBtn">
+                                                    <img src="assets/images/swapArrow.svg" alt="swapArrow" />
+                                                </button>
+                                                <!-- <span class="fs-13 fw-600 text-gray">1 BNB = {{BNBval}} </span> -->
+                                            </div>
+                                            <!-- <span class="text-gray fs-14 fw-500 ">Fee <span
+                                                    class="text-white">1.004</span></span> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tokenSelectCard mb11">
+                                    <div class="d-flex flex-column g-24">
+                                        <div>
+                                            <div class="text-gray fs-16 fw-500 mb-1">Balance</div>
+                                            <div class="text-gray fs-16 fw-500">{{toBal}} {{selectedToToken}} <span
+                                                    class="text-primary">MAX</span></div>
+                                        </div>
+                                        <div>
+                                            <button class="btn btnEmpty btnSelectToken" (click)="selectToken1.show()">
+                                                <div class="d-inline-flex align-items-center g-15">
+                                                    <span>{{selectedToToken}}</span>
+                                                    <img src="../../../assets/images/kuber.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='KBR'" />
+                                                    <img src="../../../assets/images/ganesh.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='GNH'" />
+                                                    <img src="../../../assets/images/hanuman.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='HNM'" />
+                                                    <img src="../../../assets/images/nandhi.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='NDI'" />
+                                                    <img src="../../../assets/images/krishnaimg.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='RKC'" />
+                                                    <img src="../../../assets/images/sriram.png" class="img-w34" alt="bnbIcon" *ngIf="selectedToToken=='RAM'" />
+                                                </div>
+                                                <span>
+                                                    <img src="assets/images/arrow-down.svg" alt="arrow-down" />
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="valueViewCard mb11">
+                                    <div class="text-gray fs-14 fw-500 mb12">You'll Give</div>
+                                    <div class="text-gray fs-18 fw-600 mb8">{{selectedFromToken}}</div>
+                                    <div class="valueNum">
+                                        <input type="text" name="value" [(ngModel)]="val1" #value1="ngModel" required
+                                            (keyup)="amountCal(selectedToToken)" />
+                                    </div>
+                                </div>
+                                <div class="valueViewCard mt45">
+                                    <div class="text-gray fs-14 fw-500 mb12">You'll Get</div>
+                                    <div class="text-gray fs-18 fw-600 mb8">{{selectedToToken}}</div>
+                                    <div class="valueNum">
+                                        <input type="text" name="value" [(ngModel)]="val2" #value2="ngModel" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-end" *ngIf="walletConnected==null">
+                            <button class="btn btn-primary rounded-pill py12 px-4" (click)="connectWallet()">
+                                Connect Wallet
+                            </button>
+                        </div>
+                        <div class="text-end" *ngIf="selectedFromToken=='BNB'&&walletConnected!=null">
+                            <button class="btn btn-primary rounded-pill py12 px-4" 
+                                    (click)="buyBNB()"
+                                    [disabled]="!isValidAmount()"
+                                    [class.btn-secondary]="!isValidAmount()">
+                                {{isValidAmount() ? 'Buy Now' : 'Enter Valid Amount'}}
+                            </button>
+                        </div>
+                        <div class="text-end" *ngIf="selectedFromToken=='USDT'&&walletConnected!=null">
+                            <button class="btn btn-primary rounded-pill py12 px-4" 
+                                    (click)="buyUsdt()"
+                                    [disabled]="!isValidAmount()"
+                                    [class.btn-secondary]="!isValidAmount()">
+                                {{isValidAmount() ? 'Buy Now' : 'Enter Valid Amount'}}
+                            </button>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal #selectToken="bs-modal" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered mymodal selectTokenmodal">
+        <div class="modal-content">
+            <div class="modal-header justify-content-center" style="border-bottom: none !important;">
+                <h5 class="modal-title " id="modalTitleId">Select Token</h5>
+                <!-- <button type="button" class="btn-close btn btnEmpty text-white" (click)="selectToken.hide()">
+                    <i class="bi bi-x-lg"></i>
+                </button> -->
+            </div>
+            <div class="modal-body">
+                <div class="tokenList">
+                    <ul>
+                        @for(item of tokenList; track item){
+                        <li>
+                            <button class="btn btnToken"
+                                (click)="clkSelectToken(item.name)">
+                                <img src="{{item.img}}" alt="tokenIcon" class="img-w34" />
+                                <span>{{item.name}}</span>
+                            </button>
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" bsModal #selectToken1="bs-modal" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered mymodal selectTokenmodal">
+        <div class="modal-content">
+            <div class="modal-header justify-content-center" style="border-bottom: none !important;">
+                <h5 class="modal-title " id="modalTitleId">Select Token</h5>
+                <!-- <button type="button" class="btn-close btn btnEmpty text-white" (click)="selectToken1.hide()">
+                    <i class="bi bi-x-lg"></i>
+                </button> -->
+            </div>
+            <div class="modal-body">
+                <div class="tokenList">
+                    <ul>
+                        @for(item of tokenToList1; track item){
+                        <li>
+                            <button class="btn btnToken" 
+                                (click)="clkSelectToken1(item.name)">
+                                <img src="{{item.img}}" alt="tokenIcon" class="img-w34" />
+                                <span>{{item.name}}</span>
+                            </button>
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

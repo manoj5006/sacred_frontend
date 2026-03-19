@@ -1,0 +1,67 @@
+.godpageMain{
+    background-color: #150C11;        
+    background-position: right top;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    height: 100vh;
+    @media (max-width: 991px) {
+    background-size: cover;
+    background-color: rgba(0, 0, 0, 0.5);
+    background-blend-mode: overlay;
+    background-position: right -150px top;
+    }
+}
+.leftContent{
+    height: 100vh;
+    padding: 20px 15px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    .godImg{
+        max-width: 390px;        
+        width: 100%;
+        @media (max-width: 991px) {
+            width: 35%;
+            max-width: 50%;
+        }
+    }
+    .godName{
+        font-family: "Cardo";
+        font-weight: 400;
+        font-size: 80px;
+        line-height: 80px;
+        color: var(--primary);
+        @media (max-width: 767px) {
+            font-size: 60px;
+            line-height: 60px;
+        }
+    }
+    .godDesc{
+        font-family: "Plus Jakarta Sans";
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 24px;        
+    }
+    .gLabel{
+        font-family: "Plus Jakarta Sans";
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 24px;
+    }
+    .gValue{
+        font-family: "Plus Jakarta Sans";
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 24px;
+    }
+    .godBx{
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        gap: 5px;
+        @media (max-width: 767px) {
+            margin-bottom: 0px;
+        }
+    }
+
+}
